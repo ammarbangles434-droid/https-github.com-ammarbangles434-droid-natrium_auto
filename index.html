@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Natrium Auto | Pro Detailing USA | PPF | Ceramic | Vinyl Wrap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+        :root {
+            --red: #e31c1c;
+            --red-dark: #b01010;
+            --blue: #0066cc;
+            --blue-dark: #004d99;
+            --dark: #0a0a0a;
+            --card: #111111;
+            --border: #1f1f1f;
+            --text-light: #ffffff;
+            --text-dim: #b0b0b0;
+            --text-muted: #6a6a6a;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 10px; }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(10, 10, 10, 0.96);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--red);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--red);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--red);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Hero Section with Car Background */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,0,0,0.75)), 
+                        url('https://i.postimg.cc/1XTsy4Hp/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple.webp');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            padding: 140px 20px 80px;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 32px;
+            color: var(--text-dim);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1.5px solid var(--blue);
+            color: var(--blue);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .location-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+            background: transparent;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-4px);
+        }
+
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 16px 18px;
+            text-align: center;
+        }
+
+        .gallery-caption h4 {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .gallery-caption p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            background: var(--card);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail .icon {
+            font-size: 1.2rem;
+        }
+
+        .contact-detail div {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        footer {
+            background: #050505;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--red);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: var(--card);
+                padding: 20px;
+                margin-top: 15px;
+                border-radius: 16px;
+                border: 1px solid var(--border);
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-menu li {
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .btn {
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="https://i.postimg.cc/yx7S0p4b/Whats-App-Image-2026-04-13-at-5-14-59-AM.jpg" alt="Natrium Auto Logo" class="logo-img">
+            <div class="logo-text">NATRIUM<span>AUTO</span></div>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">☰</div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home" class="active nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Protect. <span>Style.</span> Perform.</h1>
+        <p>Premium Vinyl Wrap | PPF | Ceramic Coating | Car Electronics — Elite Detailing Studio</p>
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-primary">📞 Get Free Quote</a>
+            <a href="#gallery" class="btn btn-outline">🎨 View Gallery</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">About Natrium Auto</h2>
+        <div class="section-sub">— Precision Meets Passion —</div>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://i.postimg.cc/1XTsy4Hp/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple.webp" alt="Luxury Car Detailing USA">
+            </div>
+            <div class="about-text">
+                <h3>Elite Car Care Specialists</h3>
+                <p>Natrium Auto is a premier automotive detailing & customization studio in the United States. We combine cutting-edge technology with master craftsmanship to deliver showroom-quality results.</p>
+                <p>Our team specializes in Paint Protection Film (PPF), Ceramic Coatings, Vinyl Wraps, Paint Correction, and high-end Car Audio & Lighting upgrades.</p>
+                <div class="location-badge">📍 Los Angeles, California — Serving nationwide</div>
+                <a href="#contact" class="btn btn-primary" style="margin-top: 20px;">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="container">
+        <h2 class="section-title">Our Premium Services</h2>
+        <div class="section-sub">— Quality That Reflects —</div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon">🛡️</div><h3>PPF Paint Protection</h3><p>Self-healing clear bra, rock chip & scratch protection.</p></div>
+            <div class="service-card"><div class="service-icon">✨</div><h3>Ceramic Coating</h3><p>Hydrophobic, UV protection, extreme gloss & shine.</p></div>
+            <div class="service-card"><div class="service-icon">🔄</div><h3>Paint Correction</h3><p>Swirl & scratch removal, multi-stage polishing.</p></div>
+            <div class="service-card"><div class="service-icon">🎨</div><h3>Vinyl Wrap</h3><p>Full color change, satin/matte/gloss, chrome delete.</p></div>
+            <div class="service-card"><div class="service-icon">🔊</div><h3>Car Audio Systems</h3><p>Subwoofers, amplifiers, speakers, sound deadening.</p></div>
+            <div class="service-card"><div class="service-icon">💡</div><h3>Custom Lighting</h3><p>LED headlights, ambient lighting, underglow kits.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="section">
+    <div class="container">
+        <h2 class="section-title">Our Work Gallery</h2>
+        <div class="section-sub">— Real Results, Real Cars —</div>
+        <div class="gallery-grid">
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/1XTsy4Hp/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple.webp" alt="Ford F350 Wrap"><div class="gallery-caption"><h4>Ford F-350 Powerstroke</h4><p>Satin Black Purple Vinyl Wrap</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/J4vzLYY8/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple-(1).jpg" alt="Ford F350 Side"><div class="gallery-caption"><h4>Ford F-350 Powerstroke</h4><p>Full Color Change | Satin Finish</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/hvGtSkqf/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple-(2).jpg" alt="Ford F350 Rear"><div class="gallery-caption"><h4>Ford F-350 Powerstroke</h4><p>Aggressive Stance | Custom Wrap</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/25vqMNzz/Second-Album-Drop-this-week-2018-Ford-F350-Powerstroke-Wearing-auravinylwrap-Satin-Black-Purple-(1).webp" alt="Ford F350 Detailing"><div class="gallery-caption"><h4>Ford F-350 Powerstroke</h4><p>Paint Correction + Ceramic Coating</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/yx7S0p4b/Whats-App-Image-2026-04-13-at-5-14-59-AM.jpg" alt="Car Detailing"><div class="gallery-caption"><h4>Premium Detailing</h4><p>Showroom Shine | California</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/T1qLNr5s/Whats-App-Image-2026-04-13-at-4-56-04-AM.jpg" alt="Car Protection"><div class="gallery-caption"><h4>PPF Paint Protection</h4><p>Self-healing film | Ultimate Shield</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/k4StKrJm/Whats-App-Image-2026-04-13-at-4-56-04-AM-(1).jpg" alt="Ceramic Coating"><div class="gallery-caption"><h4>Ceramic Coating</h4><p>Hydrophobic | Extreme Gloss</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/7YDG5ZgM/Whats-App-Image-2026-04-13-at-4-56-04-AM.jpg" alt="Car Detailing"><div class="gallery-caption"><h4>Luxury Car Detailing</h4><p>Professional Finish</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/904sY253/Whats-App-Image-2026-04-13-at-4-56-03-AM-(1).jpg" alt="Car Service"><div class="gallery-caption"><h4>Precision Detailing</h4><p>Flawless Results</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/053T2zDk/Whats-App-Image-2026-04-13-at-4-56-03-AM.jpg" alt="Car Wrap"><div class="gallery-caption"><h4>Vinyl Wrap Experts</h4><p>Color Change | Satin Finish</p></div></div>
+            <div class="gallery-card"><img class="gallery-img" src="https://i.postimg.cc/Nj8S4bn3/Whats-App-Image-2026-04-13-at-4-56-02-AM-(1).jpg" alt="Car Lighting"><div class="gallery-caption"><h4>Custom Lighting</h4><p>LED | Ambient | Underglow</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="section-sub">— We'd Love to Work With You —</div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Info</h3>
+                <div class="contact-detail"><div class="icon">📍</div><div>Los Angeles, California, USA</div></div>
+                <div class="contact-detail"><div class="icon">📞</div><div>+1 (310) 555-1234</div></div>
+                <div class="contact-detail"><div class="icon">✉️</div><div>info@natriumauto
